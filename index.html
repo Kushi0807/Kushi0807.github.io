@@ -1,290 +1,505 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kushi | Portfolio</title>
 
-<!-- Bootstrap -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
 <style>
-html { scroll-behavior: smooth; }
 
-body {
-  font-family: 'Segoe UI', sans-serif;
-  margin: 0;
-  color: #2d2d2d;
+/* Global */
+html{
+scroll-behavior:smooth;
 }
 
-/* Vanta Background */
-#vanta-bg {
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+body{
+font-family:'Segoe UI',sans-serif;
+color:#2d2d2d;
+margin:0;
+}
+
+/* Vanta background */
+#vanta-bg{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
 }
 
 /* Navbar */
-.navbar {
-  background: rgba(30, 27, 75, 0.9);
+.navbar{
+background:linear-gradient(90deg,#3b167b,#290c7e);
 }
 
-/* Sections */
-section {
-  padding: 100px 0;
+.navbar-brand{
+font-weight:bold;
 }
 
-/* Glass Content Card */
-.content-section {
-  background: rgba(255,255,255,0.95);
-  border-radius: 20px;
-  padding: 60px;
-  width: 90%;
-  max-width: 1100px;
-  margin: auto;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+/* Section spacing */
+section{
+padding:100px 0;
+}
+
+/* Glass container */
+.content-section{
+background:rgba(255,255,255,0.95);
+border-radius:20px;
+padding:60px;
+width:90%;
+max-width:1100px;
+margin:auto;
+box-shadow:0 20px 40px rgba(0,0,0,0.1);
 }
 
 /* Hero */
-#home {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  color: white;
+#home{
+min-height:100vh;
+display:flex;
+align-items:center;
+color:white;
 }
 
-.profile-img {
-  width: 260px;
-  border-radius: 50%;
-  border: 6px solid white;
+/* Profile image */
+.profile-img{
+width:260px;
+border-radius:50%;
+border:6px solid white;
+transition:.4s;
 }
 
-/* Project Cards */
-.project-card {
-  width: 260px;
-  height: 320px;
-  margin: auto;
-  border-radius: 15px;
-  transition: 0.3s;
+.profile-img:hover{
+transform:scale(1.05);
 }
 
-.project-card img {
-  height: 150px;
-  object-fit: cover;
-  border-top-left-radius: 15px;
-  border-top-right-radius: 15px;
+/* Project cards */
+.project-card{
+width:260px;
+height:320px;
+margin:auto;
+border-radius:15px;
+transition:.3s;
 }
 
-.project-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(109, 40, 217, 0.2);
+.project-card img{
+height:150px;
+object-fit:cover;
+}
+
+.project-card:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 30px rgba(124,58,237,.2);
 }
 
 /* Buttons */
-.btn-primary {
-  background-color: #6d28d9;
-  border: none;
+.btn-primary{
+background:#7c3aed;
+border:none;
 }
 
-.btn-primary:hover {
-  background-color: #5b21b6;
+.btn-primary:hover{
+background:#5b21b6;
 }
 
-/* Social Icons */
-.social-icon {
-  font-size: 22px;
-  color: white;
-  background: #6d28d9;
-  padding: 12px;
-  border-radius: 50%;
-  transition: 0.3s;
+/* Contact */
+.contact-img{
+width:260px;
+border-radius:15px;
 }
 
-.social-icon:hover {
-  background: #8b5cf6;
-  transform: scale(1.1);
+.contact-card{
+border-radius:15px;
+box-shadow:0 15px 30px rgba(124,58,237,.15);
 }
 
-/* Contact Image */
-.contact-img {
-  width: 300px;
-  border-radius: 15px;
+/* Social icons */
+.social-icon{
+font-size:22px;
+color:white;
+background:#7c3aed;
+padding:12px;
+border-radius:50%;
 }
+
+.social-icon:hover{
+background:#5b21b6;
+transform:scale(1.1);
+}
+
+/* ---------------- SKILLS ---------------- */
+
+.skill-category{
+cursor:pointer;
+border-radius:15px;
+background:#470fa8;
+color:white;
+font-weight:600;
+transition:.3s;
+}
+
+.skill-category:hover{
+transform:translateY(-5px);
+background:#5b21b6;
+}
+
+.skill-card{
+border-radius:12px;
+background:#f5f3ff;
+font-weight:500;
+font-size:14px;
+}
+
+/* certification cards */
+
+.cert-card{
+border-radius:15px;
+padding:15px;
+transition:.3s;
+}
+
+.cert-card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
 </style>
-
 </head>
+
 <body>
 
 <div id="vanta-bg"></div>
 
 <!-- NAVBAR -->
+
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-  <div class="container">
-    <a class="navbar-brand fw-bold" href="#">Kushi</a>
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="nav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#works">Works</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </div>
+<div class="container">
+
+<a class="navbar-brand" href="#">Kushi</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#works">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+</ul>
+
+</div>
+</div>
 </nav>
 
 <!-- HERO -->
+
 <section id="home">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-md-6">
-        <h1 class="display-4 fw-bold">Hi, I'm Kushi</h1>
-        <h4>Software Engineer | Developer | Designer</h4>
-        <p class="mt-3">
-          Passionate about AI solutions and modern web technologies.
-          I build responsive and scalable applications.
-        </p>
-        <a href="#works" class="btn btn-primary btn-lg mt-3">View My Work</a>
-      </div>
-      <div class="col-md-6 text-center">
-        <img src="assets/pic2.jpeg" class="img-fluid profile-img" alt="Profile">
-      </div>
-    </div>
-  </div>
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-md-6">
+
+<h1 class="display-4 fw-bold">Hi, I'm Kushi</h1>
+
+<h4>Software Engineer | Developer | Designer</h4>
+
+<p class="mt-3">
+Passionate about AI solutions and modern web technologies.
+I build responsive and scalable applications.
+</p>
+
+<a href="#works" class="btn btn-primary btn-lg mt-3">View My Work</a>
+
+</div>
+
+<div class="col-md-6 text-center">
+
+<img src="assets/pic2.jpeg" class="img-fluid profile-img">
+
+</div>
+
+</div>
+</div>
 </section>
 
 <!-- ABOUT -->
+
 <section id="about">
-  <div class="content-section">
-    <div class="container">
-      <div class="row align-items-center">
-        
-        <!-- Image Left -->
-        <div class="col-md-6 text-center">
-          <img src="assets/pic1.jpeg" class="img-fluid profile-img" alt="Profile">
-        </div>
 
-        <!-- Text Right -->
-        <div class="col-md-6 text-left">
-          <h2>About Me</h2>
-          <p class="lead">
-            Passionate Software Engineer focused on AI systems and full-stack web development.
-            I am a motivated and goal-oriented individual who strives for continuous growth.
-            I believe in learning from every experience and constantly improving myself.
-            <br><br>
-            I have strong communication skills and enjoy connecting with people.
-            Building meaningful relationships and working collaboratively are important to me.
-            <br><br>
-            I am adaptable and open to new challenges in both personal and professional life.
-            I stay positive under pressure and focus on finding practical solutions.
-            
-          </p>
-        </div>
+<div class="content-section">
 
-      </div>
-    </div>
-  </div>
+<div class="row align-items-center">
+
+<div class="col-md-6 text-center">
+<img src="assets/pic1.jpeg" class="img-fluid profile-img">
+</div>
+
+<div class="col-md-6">
+
+<h2>About Me</h2>
+
+<p class="lead">
+
+Passionate Software Engineer focused on AI systems and full-stack web development.
+
+I believe in continuous learning and solving real-world problems through technology.
+
+I am a final-year Information Science and Engineering student with a strong interest in software development and building practical technology solutions. I have experience developing web applications using JavaScript, React, REST APIs, and backend technologies. I enjoy solving real-world problems through projects and continuously improving my skills in modern programming and software development practices. I am passionate about learning new technologies and contributing to innovative software products.
+
+</p>
+
+</div>
+</div>
+</div>
 </section>
 
-<!-- WORKS -->
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="content-section text-center">
+
+<h2 class="mb-5">Skills</h2>
+
+<div class="row g-4 justify-content-center">
+
+<div class="col-md-3">
+<div class="card skill-category p-3" onclick="showSkills('programming')">
+Programming Languages
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card skill-category p-3" onclick="showSkills('frontend')">
+Frontend Development
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card skill-category p-3" onclick="showSkills('backend')">
+Backend Development
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card skill-category p-3" onclick="showSkills('database')">
+Database
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card skill-category p-3" onclick="showSkills('tools')">
+Tools & Technologies
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card skill-category p-3" onclick="showSkills('concepts')">
+Concepts
+</div>
+</div>
+
+</div>
+
+<div class="row justify-content-center g-3 mt-4" id="skillDisplay"></div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
 <section id="works">
-  <div class="content-section text-center">
-    <h2 class="mb-5">My Projects</h2>
 
-    <div class="row justify-content-center g-4">
+<div class="content-section text-center">
 
-      <div class="col-md-4">
-        <div class="card project-card">
-          <img src="assets/health.jpg" class="card-img-top">
-          <div class="card-body">
-            <h6>AI Healthcare</h6>
-            <a href="https://github.com/Kushi0807/Mejor-Project" target="_blank" class="btn btn-sm btn-primary">View</a>
-          </div>
-        </div>
-      </div>
+<h2 class="mb-5">My Projects</h2>
 
-      <div class="col-md-4">
-        <div class="card project-card">
-          <img src="assets/yt.jpg" class="card-img-top">
-          <div class="card-body">
-            <h6>YouTube Clone</h6>
-            <a href="https://github.com/Kushi0807/YouTube-Clone" target="_blank" class="btn btn-sm btn-primary">View</a>
-          </div>
-        </div>
-      </div>
+<div class="row justify-content-center g-4">
 
-      <div class="col-md-4">
-        <div class="card project-card">
-          <img src="assets/lp.jpg" class="card-img-top">
-          <div class="card-body">
-            <h6>Animated Login</h6>
-            <a href="https://github.com/Kushi0807/CMS-animated_loginpage" target="_blank" class="btn btn-sm btn-primary">View</a>
-          </div>
-        </div>
-      </div>
+<div class="col-md-4">
+<div class="card project-card">
+<img src="assets/health.jpg">
+<div class="card-body">
+<h6>AI Healthcare</h6>
+<a href="https://github.com/Kushi0807/Mejor-Project" target="_blank" class="btn btn-sm btn-primary">View</a>
+</div>
+</div>
+</div>
 
-    </div>
-  </div>
+<div class="col-md-4">
+<div class="card project-card">
+<img src="assets/yt.jpg">
+<div class="card-body">
+<h6>YouTube Clone</h6>
+<a href="https://github.com/Kushi0807/YouTube-Clone" target="_blank" class="btn btn-sm btn-primary">View</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card project-card">
+<img src="assets/lp.jpg">
+<div class="card-body">
+<h6>Animated Login</h6>
+<a href="https://github.com/Kushi0807/CMS-animated_loginpage" target="_blank" class="btn btn-sm btn-primary">View</a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+
+<div class="content-section text-center">
+
+<h2 class="mb-5">Certifications</h2>
+
+<div class="row g-4 justify-content-center">
+
+<div class="col-md-3">
+<div class="card cert-card">
+Web Development
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card cert-card">
+Python Programming
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card cert-card">
+Java Programming
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card cert-card">
+Database Management
+</div>
+</div>
+
+</div>
+
+<a href="https://mycertificatewebsite08.netlify.app/" target="_blank" class="btn btn-primary mt-4">
+See All Certificates
+</a>
+
+</div>
 </section>
 
 <!-- CONTACT -->
+
 <section id="contact">
-  <div class="content-section text-center">
-    <h2 class="mb-4">Let's Connect</h2>
-    <p class="mb-5">I'm currently looking for new opportunities.</p>
 
-    <div class="row justify-content-center align-items-center g-4">
+<div class="content-section text-center">
 
-      <!-- Contact Image -->
-      <div class="col-md-4 text-center">
-        <img src="assets/cc.jpg" class="img-fluid contact-img" alt="Contact">
-      </div>
+<h2>Let's Connect</h2>
 
-      <!-- Contact Form -->
-      <div class="col-md-5">
-        <div class="card contact-card p-4">
-          <h5 class="mb-3">Get In Touch</h5>
+<div class="row justify-content-center align-items-center g-4 mt-4">
 
-          <input type="text" class="form-control mb-3" placeholder="Your Name">
-          <input type="email" class="form-control mb-3" placeholder="Your Email">
-          <textarea class="form-control mb-3" rows="3" placeholder="Your Message"></textarea>
+<div class="col-md-4">
+<img src="assets/cc.jpg" class="img-fluid contact-img">
+</div>
 
-          <button class="btn btn-primary w-100 mb-3">Send Message</button>
+<div class="col-md-5">
 
-          <!-- Social Icons -->
-          <div class="d-flex justify-content-center gap-4 mt-3">
-            <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
-            <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
-            <a href="#" class="social-icon"><i class="bi bi-envelope-fill"></i></a>
-          </div>
-        </div>
-      </div>
+<div class="card contact-card p-4">
 
-    </div>
+<input type="text" class="form-control mb-3" placeholder="Your Name">
+<input type="email" class="form-control mb-3" placeholder="Your Email">
+<textarea class="form-control mb-3" rows="3" placeholder="Message"></textarea>
 
-    <p class="text-center mt-4 small">Designed & Built by Kushi</p>
-  </div>
+<button class="btn btn-primary w-100 mb-3">Send Message</button>
+
+<div class="d-flex justify-content-center gap-4">
+
+<a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+<a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+<a href="#" class="social-icon"><i class="bi bi-envelope"></i></a>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+</div>
 </section>
 
-<!-- Scripts -->
+<!-- SCRIPTS -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
 
 <script>
+
 VANTA.NET({
-  el: "#vanta-bg",
-  mouseControls: true,
-  touchControls: true,
-  color: 0x8b5cf6,
-  backgroundColor: 0x1e1b4b,
-  points: 12.00,
-  maxDistance: 22.00,
-  spacing: 18.00
-});
+el:"#vanta-bg",
+mouseControls:true,
+touchControls:true,
+color:0x8b5cf6,
+backgroundColor:0x1e1b4b,
+points:12,
+maxDistance:22,
+spacing:18
+})
+
+const skills={
+
+programming:["Python","Java","C","JavaScript"],
+
+frontend:["React.js","HTML","CSS","Bootstrap","JavaScript"],
+
+backend:["REST APIs","Spring Boot","Node.js"],
+
+database:["MySQL","MongoDB"],
+
+tools:["GitHub","Linux","VS Code","API Testing"],
+
+concepts:["Client Server","REST APIs","JSON","SDLC"]
+
+}
+
+function showSkills(category){
+
+const display=document.getElementById("skillDisplay")
+
+display.innerHTML=""
+
+skills[category].forEach(skill=>{
+
+display.innerHTML+=`
+
+<div class="col-md-2 col-6">
+<div class="card skill-card p-2">
+${skill}
+</div>
+</div>
+
+`
+
+})
+
+}
+
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
